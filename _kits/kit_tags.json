@@ -1,0 +1,105 @@
+{
+ "kaykit/city-builder-bits": [
+  "city",
+  "street",
+  "exterior"
+ ],
+ "kaykit/furniture-bits": [
+  "interior",
+  "furniture"
+ ],
+ "kaykit/restaurant-bits": [
+  "interior",
+  "kitchen"
+ ],
+ "kaykit/halloween-bits": [
+  "spooky",
+  "graveyard",
+  "exterior"
+ ],
+ "kenney/city-kit-suburban": [
+  "suburb",
+  "house",
+  "exterior"
+ ],
+ "kenney/city-kit-roads": [
+  "road",
+  "exterior"
+ ],
+ "kenney/city-kit-commercial": [
+  "city",
+  "building",
+  "exterior"
+ ],
+ "kenney/building-kit": [
+  "interior",
+  "structure"
+ ],
+ "kenney/furniture-kit": [
+  "interior",
+  "furniture"
+ ],
+ "kenney/graveyard-kit": [
+  "graveyard",
+  "spooky",
+  "exterior"
+ ],
+ "kenney/pirate-kit": [
+  "pirate",
+  "sea",
+  "ship"
+ ],
+ "kenney/nature-kit": [
+  "nature",
+  "exterior"
+ ],
+ "kenney/retro-urban-kit": [
+  "town",
+  "retro",
+  "exterior"
+ ],
+ "quaternius/150-lowpoly-nature-models": [
+  "nature",
+  "exterior"
+ ],
+ "quaternius/lowpoly-buildings": [
+  "building",
+  "exterior"
+ ],
+ "quaternius/medieval-village": [
+  "medieval",
+  "village",
+  "exterior"
+ ],
+ "kenney/car-kit": [
+  "vehicle",
+  "car",
+  "road",
+  "exterior"
+ ],
+ "kenney/food-kit": [
+  "food",
+  "kitchen",
+  "macro",
+  "interior"
+ ],
+ "kenney/castle-kit": [
+  "castle",
+  "medieval",
+  "history",
+  "exterior"
+ ],
+ "quaternius/ultimate-nature-pack": [
+  "nature",
+  "tree",
+  "forest",
+  "exterior"
+ ],
+ "stylized/nature-megakit": [
+  "nature",
+  "tree",
+  "forest",
+  "stylized",
+  "exterior"
+ ]
+}

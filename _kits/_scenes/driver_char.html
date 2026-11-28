@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Driver 3D character</title>
+<style>html,body{margin:0;height:100%;background:#59565f;overflow:hidden}#hud{position:fixed;top:8px;left:8px;color:#fff;font:12px sans-serif;background:#0007;padding:5px 9px;border-radius:5px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="hud">F front · P profile · Q 3/4 · space spin · ?cam=front|profile|quarter</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const Q=new URLSearchParams(location.search);
+const C={skin:0xa8946d,hair:0x3b2d1d,jacket:0x6b4423,jacketD:0x5a3718,wheel:0x222222,seat:0x4a4a4e,ink:0x111111};
+const mb=c=>new THREE.MeshBasicMaterial({color:c});
+const inkMat=new THREE.MeshBasicMaterial({color:C.ink,side:THREE.BackSide});
+// outlined part: flat-colour mesh + inverted-hull ink shell (scale ~ outline thickness)
+function part(geo,col,{pos=[0,0,0],rot=[0,0,0],scl=[1,1,1],ink=.045}={}){
+  const g=new THREE.Group();g.position.set(...pos);g.rotation.set(...rot);
+  const m=new THREE.Mesh(geo,mb(col));m.scale.set(...scl);g.add(m);
+  if(ink){const o=new THREE.Mesh(geo,inkMat);o.scale.set(scl[0]*(1+ink),scl[1]*(1+ink),scl[2]*(1+ink));g.add(o);}
+  return g;}
+const S=(r,ws=40,hs=28,pS=0,pL=Math.PI*2,tS=0,tL=Math.PI)=>new THREE.SphereGeometry(r,ws,hs,pS,pL,tS,tL);
+// Builds the driver, seated, facing +Z, origin at seat base. Units ~metres; head ~0.30 m wide (big cartoon head).
+export function buildDriver(){
+  const d=new THREE.Group();
+  // torso (jacket) + shoulders
+  d.add(part(new THREE.CapsuleGeometry(.17,.26,8,24),C.jacket,{pos:[0,.5,0],scl:[1.15,1,.8]}));
+  d.add(part(S(.15),C.jacket,{pos:[-.22,.66,0],scl:[.8,.7,.8]}));d.add(part(S(.15),C.jacket,{pos:[.22,.66,0],scl:[.8,.7,.8]}));
+  // collar V
+  d.add(part(new THREE.ConeGeometry(.07,.12,3),C.jacketD,{pos:[0,.74,.12],rot:[Math.PI/2.4,0,Math.PI],ink:.0}));
+  // neck
+  d.add(part(new THREE.CylinderGeometry(.075,.085,.16,20),C.skin,{pos:[0,.8,0]}));
+  // head group (big round skull)
+  const h=new THREE.Group();h.position.set(0,1.08,0);d.add(h);
+  const R=.27;
+  h.add(part(S(R),C.skin,{scl:[1,1.06,.98]}));                                   // face/skull
+  h.add(part(S(R*1.04,40,28,Math.PI/2+1.2,Math.PI*2-2.4),C.hair,{scl:[1,1.06,.98],ink:.0})); // hair back/sides
+  h.add(part(S(R*1.04,40,28,0,Math.PI*2,0,.85),C.hair,{scl:[1,1.06,.98],ink:.0}));          // hair top
+  h.add(part(S(R*1.05,40,28,Math.PI/2-1.1,2.2,1.95,.8),C.hair,{scl:[1,1.06,.98],ink:.0}));  // beard along jaw
+  // ears
+  for(const s of[-1,1])h.add(part(S(.06),C.skin,{pos:[s*R*.99,-.005,-.005],scl:[.55,1,.8]}));
+  // eyes, brows, nose, moustache, mouth
+  for(const s of[-1,1]){
+    h.add(part(S(.017,12,8),C.ink,{pos:[s*.1,.03,R*.97],ink:0}));
+    h.add(part(new THREE.BoxGeometry(.09,.016,.012),C.ink,{pos:[s*.1,.09,R*.98],rot:[0,0,s*-.06],ink:0}));}
+  h.add(part(S(.036,16,12),C.skin,{pos:[0,-.03,R*1.0],scl:[1,1.2,1],ink:.1}));
+  h.add(part(S(.07,20,14),C.hair,{pos:[0,-.1,R*.96],scl:[1.5,.38,.55],ink:.06}));
+  h.add(part(new THREE.BoxGeometry(.07,.01,.012),C.ink,{pos:[0,-.16,R*.97],ink:0}));
+  d.userData.head=h;
+  // arms + hands toward wheel (wheel at z=+.45, y=.85)
+  for(const s of[-1,1]){
+    const a=new THREE.Group();a.position.set(s*.2,.66,.0);a.rotation.set(1.9,0,s*-.08);d.add(a);
+    a.add(part(new THREE.CapsuleGeometry(.055,.2,6,16),C.jacket,{pos:[0,.19,0]}));
+    d.userData['arm'+s]=a;
+    d.add(part(S(.06),C.skin,{pos:[s*.17,.5,.36],scl:[1.1,.85,1]}));}
+  // steering wheel
+  const wheel=part(new THREE.TorusGeometry(.17,.022,14,40),C.wheel,{pos:[0,.48,.38],rot:[-.9,0,0]});d.add(wheel);
+  // seat back
+  d.add(part(new THREE.BoxGeometry(.6,.95,.1),C.seat,{pos:[0,.6,-.2],ink:.03}));
+  return d;}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x59565f);
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.05,50);
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const driver=buildDriver();scene.add(driver);
+const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,.95,.1);
+const V={front:[0,1.1,3.0],profile:[-3.0,1.05,.1],quarter:[-2.0,1.3,2.3]};
+const set=k=>{cam.position.set(...V[k]);ctl.update();};set(Q.get('cam')||'quarter');
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='f')set('front');if(k==='p')set('profile');if(k==='q')set('quarter');if(k===' ')spin=!spin;});
+let spin=Q.get('spin')==='1';
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
+r.setAnimationLoop(()=>{if(spin)driver.rotation.y+=.01;ctl.update();r.render(scene,cam);});
+window.__ready=true;
+</script></body></html>

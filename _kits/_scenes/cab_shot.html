@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Cab shot</title>
+<style>html,body{margin:0;height:100%;background:#59565f;overflow:hidden}#hud{position:fixed;top:8px;left:8px;color:#fff;font:12px sans-serif;background:#0007;padding:5px 9px;border-radius:5px;white-space:pre}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="hud">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const {buildKenneyDriver}=await import('./kenney_driver_lib.js?'+Date.now());
+const Q=new URLSearchParams(location.search),N=(k,d)=>Number(Q.get(k)??d),V3=THREE.Vector3;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x59565f);
+const cam=new THREE.PerspectiveCamera(Number(Q.get('fov')||40),innerWidth/innerHeight,.02,100);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x998877,2.4));const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(-2,3,2);scene.add(dl);
+const ctl=new OrbitControls(cam,r.domElement);
+const gl=await new GLTFLoader().loadAsync('../vehicles/car-interior/modern-car-interior.glb');
+const cab=gl.scene;scene.add(cab);if(Q.get('glass')!=='1'){const wg=cab.getObjectByName('modern-car-interior_windshield_glass');if(wg)wg.visible=false;}cab.updateMatrixWorld(true);if(Q.get('xray')==='1')cab.traverse(n=>{if(n.isMesh&&/_body$/.test(n.name)){n.material.transparent=true;n.material.opacity=.22;n.material.depthWrite=false;}});
+{const car=new THREE.Color('#'+(Q.get('car')||'e8531a')),ch={};car.getHSL(ch);
+ cab.traverse(n=>{if(!(n.isMesh&&n.material&&n.material.map&&/_(body|steering_wheel)$/.test(n.name)))return;const im=n.material.map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data,t=new THREE.Color(),h={};
+  for(let i=0;i<p.length;i+=4){t.setRGB(p[i]/255,p[i+1]/255,p[i+2]/255,THREE.SRGBColorSpace);t.getHSL(h);
+   if(h.s>.18&&h.l>.12&&h.l<.92){const purple=h.h>.62&&h.h<.85;const L=purple?Math.max(.12,Math.min(.8,ch.l+(h.l-.62)*.55)):h.l*.5,S=purple?ch.s:h.s*.6; // trim -> car colour, leather -> darker shade of it
+    t.setHSL(ch.h,S,L);t.convertLinearToSRGB();p[i]=t.r*255;p[i+1]=t.g*255;p[i+2]=t.b*255;}}
+  x.putImageData(d,0,0);const nt=new THREE.CanvasTexture(c);nt.flipY=false;nt.colorSpace=THREE.SRGBColorSpace;nt.anisotropy=8;n.material.map=nt;n.material.needsUpdate=true;});}
+
+const wheelN=cab.getObjectByName('modern-car-interior_steering_wheel');const wp=new V3().setFromMatrixPosition(wheelN.matrixWorld);
+// seat: hips position in cab space (tune with ?hx ?hy ?hz)
+const hip=new V3(N('hx',wp.x),N('hy',.4),N('hz',.17));
+const SC=N('sc',.92);const rimPt=k=>wheelN.localToWorld(new V3(k*N('rim',.17),N('rimy',.015),N('rimz',-.03)));const rel=s=>rimPt(s==='Left'?1:-1).sub(hip).multiplyScalar(1/SC);
+// pedals: clutch (left) / brake (middle) / accelerator (right) in the footwell below the column
+const pg=(await new GLTFLoader().loadAsync('../vehicles/car-interior/car-pedals.glb')).scene;
+pg.scale.setScalar(N('ps',.9));pg.position.set(N('px',wp.x),N('py',.06),N('pz',.55));pg.rotation.set(N('prx',-.5),N('pry',0),0);scene.add(pg);pg.updateMatrixWorld(true);
+const padC=n=>new THREE.Box3().setFromObject(pg.getObjectByName('car-pedals_pedal_'+n)).getCenter(new V3());
+const ankle=n=>padC(n).add(new V3(0,N('ay',.07),N('az',-.06))).sub(hip).multiplyScalar(1/SC);
+const drv=await buildKenneyDriver({feet:{Left:ankle('l'),Right:ankle(Q.get('foot')||'m')},beard:Q.get('beard')==='1',lean:N('lean',.14),noWheel:true,grip:{Left:rel('Left'),Right:rel('Right')}});
+const H=drv.userData.H;drv.scale.setScalar(SC);drv.position.set(hip.x-H.x*SC,hip.y-H.y*SC,hip.z-H.z*SC);scene.add(drv);
+
+const views={legs:[wp.x-1.9,.45,.45,wp.x,.4,.45],pedals:[wp.x-.55,.28,1.0,wp.x,.3,.4],front:[wp.x,1.0,wp.z+.75,wp.x,1.12,hip.z],profile:[wp.x-1.7,1.0,hip.z+.25,wp.x,.85,hip.z+.25],quarter:[wp.x-1.1,1.25,wp.z+1.1,wp.x,.95,hip.z],cab:[-1.5,1.5,-2.8,0,.8,.3],top:[0,3,0,0,0,0],wheel:[wp.x,1.45,wp.z+.9,wp.x,.7,hip.z+.35]};
+const v=views[Q.get('cam')||'cab'];cam.position.set(v[0],v[1],v[2]);ctl.target.set(v[3],v[4],v[5]);ctl.update();
+document.getElementById('hud').textContent='wheel '+wp.toArray().map(x=>x.toFixed(2))+' | ?cam=front|profile|quarter|cab|top  ?hx ?hy ?hz';
+window.__ready=true;window.__s={cab,drv,hip,wp};
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam);});
+</script></body></html>

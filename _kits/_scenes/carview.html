@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head><body style="margin:0;background:#223"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const Q=new URLSearchParams(location.search);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x334);s.add(new THREE.HemisphereLight(0xffffff,0x555566,2.2));const d=new THREE.DirectionalLight(0xffffff,1.5);d.position.set(3,6,8);s.add(d);
+const g=await new Promise(res=>new GLTFLoader().load('../vehicles/'+Q.get('m')+'.glb',x=>res(x.scene)));
+const b=new THREE.Box3().setFromObject(g);s.add(g);g.position.x=-b.getCenter(new THREE.Vector3()).x;
+const info=[];g.traverse(n=>{if(n.isMesh){const bb=new THREE.Box3().setFromObject(n);info.push(n.name+' '+(Array.isArray(n.material)?n.material.map(m=>m.name).join('|'):n.material.name)+' '+bb.min.toArray().map(v=>v.toFixed(2))+' / '+bb.max.toArray().map(v=>v.toFixed(2)));}});
+const c=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,300);
+const yaw=+(Q.get('yaw')||30)*Math.PI/180,R=11;c.position.set(Math.sin(yaw)*R,2.6,Math.cos(yaw)*R);c.lookAt(0,.8,0);
+r.render(s,c);window.__info=info;window.__done=true;
+</script></body></html>

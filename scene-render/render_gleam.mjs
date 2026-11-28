@@ -15,7 +15,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const KITS = path.resolve(process.env.KITS || 'D:/youtube_shorts/_kits');
+const KITS = path.resolve(process.env.KITS || (fs.existsSync(path.join(here, '..', '_kits')) ? path.join(here, '..', '_kits') : 'D:/youtube_shorts/_kits')); // repo copy first
 const FPS = +(process.env.FPS || 30);
 const OUT_W = +(process.env.OUT_W || 1080);
 const even = n => Math.round(n / 2) * 2;
@@ -26,7 +26,7 @@ const SCENE = String(process.env.SCENE || 'highway_gleam').replace(/[^\w\-]/g, '
 const DATA = path.resolve(process.env.DATA || path.join(here, '..', 'scene', SCENE + '.json')); // edited in the scene UI (start-scene-ui.bat)
 fs.mkdirSync(outDir, {recursive: true});
 const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-let vidDir = null; try { const v = JSON.parse(fs.readFileSync(DATA, 'utf8')).video; const d = v && path.resolve(here, '..', '..', 'road-rage-video', v, 'renders'); if (d && fs.existsSync(d)) vidDir = d; } catch { } // the video's own renders folder when the data names it
+let vidDir = null; try { const v = JSON.parse(fs.readFileSync(DATA, 'utf8')).video; let vids = path.resolve(here, '..', '..', 'road-rage-video'); try { vids = path.resolve(JSON.parse(fs.readFileSync(path.join(here, '..', 'tools', 'config.json'), 'utf8')).videosDir || vids); } catch { } const d = v && path.join(vids, v, 'renders'); if (d && fs.existsSync(d)) vidDir = d; } catch { } // the video's own renders folder when the data names it
 const OUT = path.resolve(process.env.OUT || path.join(vidDir || outDir, `${SCENE}_${stamp}.mp4`));
 const TMP = OUT.replace(/\.mp4$/, '.part.mp4'), WAV = OUT.replace(/\.mp4$/, '.part.wav');
 const SFX = path.resolve(process.env.SFX || path.join(here, '..', 'assets', 'sfx')), VOICE = path.resolve(path.join(SFX, '..', 'voice')), LUFS = +(process.env.LUFS || -12);

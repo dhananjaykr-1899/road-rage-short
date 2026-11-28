@@ -11,7 +11,7 @@ const list = d => { try { return fs.readdirSync(path.join(VROOT, d)).filter(f =>
 const exists = p => { try { return fs.existsSync(p); } catch { return false; } };
 let ff = null, gen = null;
 // kit-scene UI (scene.html): _kits and reference folders sit next to road-rage-short
-const KITS = path.resolve(ROOT, '..', '_kits'), REFS = path.resolve(ROOT, '..', 'reference'), SCENE_DIR = path.join(ROOT, 'scene');
+const KITS = fs.existsSync(path.join(ROOT, '_kits')) ? path.join(ROOT, '_kits') : path.resolve(ROOT, '..', '_kits'), REFS = [path.resolve(ROOT, '..', 'reference'), path.resolve(ROOT, '..', '..', 'reference')].find(d => fs.existsSync(d)) || path.resolve(ROOT, '..', 'reference'), SCENE_DIR = path.join(ROOT, 'scene');
 // one scene per video: _kits\_scenes\<name>.html + road-rage-short\scene\<name>.json; the UI picks it with ?s=<name> (default: the newest)
 const sname = u => (String(u.searchParams.get('s') || 'highway_gleam').replace(/[^\w\-]/g, '')) || 'highway_gleam';
 const sjson = n => path.join(SCENE_DIR, n + '.json');

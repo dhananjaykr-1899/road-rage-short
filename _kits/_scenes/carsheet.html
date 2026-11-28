@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head><body style="margin:0;background:#223"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x334);s.add(new THREE.HemisphereLight(0xffffff,0x555566,2.2));const d=new THREE.DirectionalLight(0xffffff,1.5);d.position.set(3,6,8);s.add(d);
+const names=['cars/suv','cars/sports-car','cars/muscle-car','cars/1990s-off-roader','cars/1980s-sports-car','cars/police-car','cars/1990s-police-car','trucks/dump-truck','trucks/tanker-truck','trucks/garbage-truck'];
+const L=new GLTFLoader();const out=[];
+for(let i=0;i<names.length;i++){const g=await new Promise(res=>L.load('../vehicles/'+names[i]+'.glb',x=>res(x.scene)));
+ const b=new THREE.Box3().setFromObject(g);const sz=b.getSize(new THREE.Vector3());g.position.set((i%5)*9-18-b.getCenter(new THREE.Vector3()).x,0,Math.floor(i/5)*-14);g.rotation.y=0;s.add(g);
+ out.push(names[i]+' '+sz.x.toFixed(1)+'x'+sz.y.toFixed(1)+'x'+sz.z.toFixed(1));}
+const c=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,300);c.position.set(0,14,34);c.lookAt(0,1,-7);
+r.render(s,c);window.__info=out;window.__done=true;
+</script></body></html>
