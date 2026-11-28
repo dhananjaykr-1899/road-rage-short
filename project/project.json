@@ -1,0 +1,1177 @@
+{
+ "meta": {
+  "title": [
+   "TAILGATER GETS",
+   "INSTANT KARMA"
+  ],
+  "caption": "Don't tailgate at night.",
+  "fps": 24,
+  "w": 1080,
+  "h": 1920,
+  "windowH": 608
+ },
+ "bed": {
+  "engine": {
+   "gain": 0.18,
+   "curve": [
+    [
+     0,
+     48
+    ],
+    [
+     14,
+     48
+    ],
+    [
+     24,
+     70
+    ],
+    [
+     30,
+     70
+    ],
+    [
+     40,
+     80
+    ],
+    [
+     44,
+     80
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     60,
+     50
+    ]
+   ]
+  },
+  "road": {
+   "gain": 0.12
+  }
+ },
+ "shots": [
+  {
+   "id": 1,
+   "shot": "MIRROR_REAR",
+   "dur": 1.6,
+   "action": "SUV high beams flash, bloom fills mirror",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_01.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "horn",
+     "at": 0.1,
+     "gain": 0.5,
+     "dur": 0.6
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 2,
+   "shot": "FACE_CU",
+   "dur": 1.6,
+   "action": "eyes flick up to mirror",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_02.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 3,
+   "shot": "POV_WIDE",
+   "dur": 2.0,
+   "action": "empty night road, glare flickers on dash",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_03.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 4,
+   "shot": "INSERT_STALK",
+   "dur": 1.2,
+   "action": "thumb rests on light stalk, AUTO icon glows",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_04.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "click",
+     "at": 0.1,
+     "gain": 1
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 5,
+   "shot": "MIRROR_SIDE",
+   "dur": 1.6,
+   "action": "SUV swings out right, glare on yellow reflector stick",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_05.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 6,
+   "shot": "FACE_WIDE",
+   "dur": 1.6,
+   "action": "worried, small open mouth",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_06.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": {
+    "at": 0.4,
+    "text": "Oh!",
+    "file": null
+   },
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 7,
+   "shot": "EXT_CAR_PASS",
+   "dur": 1.8,
+   "action": "SUV roars past on the right",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_07.png",
+   "motion": {
+    "type": "none",
+    "amt": 0
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 8,
+   "shot": "POV_WIDE",
+   "dur": 2.0,
+   "action": "SUV cuts in close, tail bars bloom red",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_08.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "horn",
+     "at": 0.8,
+     "gain": 0.6,
+     "dur": 0.5
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 9,
+   "shot": "INSERT_PEDAL",
+   "dur": 1.2,
+   "action": "foot lifts off accelerator",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_09.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 10,
+   "shot": "EXT_CAR_DETAIL",
+   "dur": 1.4,
+   "action": "SUV brake lights slam on, red bloom",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_10.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "thump",
+     "at": 0.15,
+     "gain": 1.3,
+     "dur": 0.5
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 11,
+   "shot": "INSERT_PEDAL",
+   "dur": 0.8,
+   "action": "foot stomps brake (callback)",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_11.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "squeal",
+     "at": 0,
+     "gain": 0.9,
+     "dur": 1.0
+    },
+    {
+     "name": "thump",
+     "at": 0,
+     "gain": 1.2,
+     "dur": 0.4
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 12,
+   "shot": "FACE_CU",
+   "dur": 1.8,
+   "action": "jolt, wide eyes, small open mouth",
+   "mood": "shock",
+   "image": "assets/placeholders/shot_12.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": {
+    "at": 0.4,
+    "text": "Whoa!",
+    "file": null
+   },
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 13,
+   "shot": "POV_WIDE",
+   "dur": 2.0,
+   "action": "SUV pulls away, tail bars shrink",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_13.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 14,
+   "shot": "FACE_CU",
+   "dur": 1.6,
+   "action": "jaw set, slanted brows",
+   "mood": "angry",
+   "image": "assets/placeholders/shot_14.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 15,
+   "shot": "INSERT_SIGNAL",
+   "dur": 1.2,
+   "action": "green right arrow blinks",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_15.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "beep",
+     "at": 0.0,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 0.33,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 0.67,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 1.0,
+     "gain": 1
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 16,
+   "shot": "ROAD_EMPTY",
+   "dur": 2.0,
+   "action": "dark road, glowing sign gantry far ahead",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_16.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 17,
+   "shot": "POV_WIDE",
+   "dur": 2.2,
+   "action": "SUV accelerates away, lamp rhythm",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_17.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 18,
+   "shot": "INSERT_EXHAUST",
+   "dur": 1.2,
+   "action": "SUV exhaust flame pop",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_18.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "pop",
+     "at": 0.45,
+     "gain": 0.9
+    },
+    {
+     "name": "pop",
+     "at": 0.85,
+     "gain": 0.9
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 19,
+   "shot": "INSERT_SPEEDO",
+   "dur": 1.2,
+   "action": "needle steady on the limit",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_19.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 20,
+   "shot": "FACE_CU",
+   "dur": 1.6,
+   "action": "smug, relaxed brows",
+   "mood": "smug",
+   "image": "assets/placeholders/shot_20.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 21,
+   "shot": "INSERT_EXHAUST",
+   "dur": 1.4,
+   "action": "double flame pop as SUV floors it (callback)",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_21.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "pop",
+     "at": 0.25,
+     "gain": 0.9
+    },
+    {
+     "name": "pop",
+     "at": 0.6,
+     "gain": 0.9
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 22,
+   "shot": "ROAD_EMPTY",
+   "dur": 1.6,
+   "action": "gantry sensor glows closer",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_22.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 23,
+   "shot": "POV_WIDE",
+   "dur": 1.4,
+   "action": "SUV streaks under gantry",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_23.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 24,
+   "shot": "EXT_CAR_DETAIL",
+   "dur": 0.8,
+   "action": "camera FLASH whiteout #1",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_24.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [
+    {
+     "at": 0,
+     "len": 0.35,
+     "amp": 1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "zap",
+     "at": 0,
+     "gain": 0.8
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 25,
+   "shot": "EXT_CAR_DETAIL",
+   "dur": 0.8,
+   "action": "FLASH #2 (callback)",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_25.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [
+    {
+     "at": 0,
+     "len": 0.35,
+     "amp": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "zap",
+     "at": 0,
+     "gain": 0.8
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 26,
+   "shot": "FACE_CU",
+   "dur": 1.8,
+   "action": "smirk widens into open mouth",
+   "mood": "shock",
+   "image": "assets/placeholders/shot_26.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": {
+    "at": 0.4,
+    "text": "Whoa!",
+    "file": null
+   },
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 27,
+   "shot": "POV_WIDE",
+   "dur": 2.0,
+   "action": "SUV brakes, amber hazards blink",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_27.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "squeal",
+     "at": 0.2,
+     "gain": 0.8,
+     "dur": 1.2
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 28,
+   "shot": "INSERT_SPEEDO",
+   "dur": 1.4,
+   "action": "our needle still steady, hazards glow in glass (callback)",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_28.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 29,
+   "shot": "INSERT_SIGNAL",
+   "dur": 1.0,
+   "action": "green arrow blinks, move to pass (callback)",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_29.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "beep",
+     "at": 0.0,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 0.33,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 0.67,
+     "gain": 1
+    },
+    {
+     "name": "beep",
+     "at": 1.0,
+     "gain": 1
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 30,
+   "shot": "POV_WIDE",
+   "dur": 2.0,
+   "action": "red-blue flashers bloom ahead, SUV on shoulder",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_30.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "siren",
+     "at": 0,
+     "gain": 1,
+     "dur": 2.0
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 31,
+   "shot": "EXT_CAR_PASS",
+   "dur": 1.8,
+   "action": "our hatchback slides past the stopped SUV",
+   "mood": "calm",
+   "image": "assets/placeholders/shot_31.png",
+   "motion": {
+    "type": "none",
+    "amt": 0
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 32,
+   "shot": "INSERT_STALK",
+   "dur": 1.4,
+   "action": "thumb relaxes, AUTO glows (callback)",
+   "mood": "smug",
+   "image": "assets/placeholders/shot_32.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.03
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "click",
+     "at": 0.1,
+     "gain": 1
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 33,
+   "shot": "FACE_WIDE",
+   "dur": 1.6,
+   "action": "smug sigh, eyes half closed",
+   "mood": "smug",
+   "image": "assets/placeholders/shot_33.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 34,
+   "shot": "MIRROR_REAR",
+   "dur": 1.6,
+   "action": "giant truck high beams swell in mirror (callback)",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_34.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": null,
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "airhorn",
+     "at": 0.2,
+     "gain": 0.9,
+     "dur": 1.2
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 35,
+   "shot": "MIRROR_SIDE",
+   "dur": 1.4,
+   "action": "glare floods side mirror, reflector stick lit (callback)",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_35.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "impact",
+     "at": 0.8,
+     "gain": 1.2,
+     "dur": 0.6
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 36,
+   "shot": "POV_WIDE",
+   "dur": 1.6,
+   "action": "white light washes the windshield",
+   "mood": "worried",
+   "image": "assets/placeholders/shot_36.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [
+    {
+     "at": 1.1,
+     "len": 0.5,
+     "amp": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "riser",
+     "at": 0,
+     "gain": 1.2,
+     "dur": 1.6
+    }
+   ],
+   "voice": null,
+   "note": "",
+   "flow_prompt": ""
+  },
+  {
+   "id": 37,
+   "shot": "FACE_CU",
+   "dur": 4.8,
+   "action": "frozen shock, wide eyes, big open mouth, held to end",
+   "mood": "shock",
+   "image": "assets/placeholders/shot_37.png",
+   "motion": {
+    "type": "push",
+    "amt": 0.05
+   },
+   "shake": {
+    "amp": 10,
+    "decay": 6
+   },
+   "flash": [],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.5,
+     "dur": 0.35
+    },
+    {
+     "name": "impact",
+     "at": 0,
+     "gain": 1.3,
+     "dur": 0.8
+    }
+   ],
+   "voice": {
+    "at": 0.6,
+    "text": "Whoa!",
+    "file": null
+   },
+   "note": "",
+   "flow_prompt": ""
+  }
+ ]
+}

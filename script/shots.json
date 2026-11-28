@@ -1,0 +1,464 @@
+[
+ {
+  "id": 1,
+  "shot": "MIRROR_REAR",
+  "start": 0,
+  "dur": 1.6,
+  "action": "SUV high beams flash, bloom fills mirror",
+  "mood": "calm",
+  "sfx": [
+   "engine",
+   "horn tap"
+  ],
+  "voice": null
+ },
+ {
+  "id": 2,
+  "shot": "FACE_CU",
+  "start": 1.6,
+  "dur": 1.6,
+  "action": "eyes flick up to mirror",
+  "mood": "calm",
+  "sfx": [
+   "engine"
+  ],
+  "voice": null
+ },
+ {
+  "id": 3,
+  "shot": "POV_WIDE",
+  "start": 3.2,
+  "dur": 2.0,
+  "action": "empty night road, glare flickers on dash",
+  "mood": "calm",
+  "sfx": [
+   "engine",
+   "road"
+  ],
+  "voice": null
+ },
+ {
+  "id": 4,
+  "shot": "INSERT_STALK",
+  "start": 5.2,
+  "dur": 1.2,
+  "action": "thumb rests on light stalk, AUTO icon glows",
+  "mood": "calm",
+  "sfx": [
+   "click"
+  ],
+  "voice": null
+ },
+ {
+  "id": 5,
+  "shot": "MIRROR_SIDE",
+  "start": 6.4,
+  "dur": 1.6,
+  "action": "SUV swings out right, glare on yellow reflector stick",
+  "mood": "calm",
+  "sfx": [
+   "whoosh",
+   "horn tap"
+  ],
+  "voice": null
+ },
+ {
+  "id": 6,
+  "shot": "FACE_WIDE",
+  "start": 8.0,
+  "dur": 1.6,
+  "action": "worried, small open mouth",
+  "mood": "worried",
+  "sfx": [
+   "engine"
+  ],
+  "voice": {
+   "at": 8.4,
+   "text": "Oh!"
+  }
+ },
+ {
+  "id": 7,
+  "shot": "EXT_CAR_PASS",
+  "start": 9.6,
+  "dur": 1.8,
+  "action": "SUV roars past on the right",
+  "mood": "calm",
+  "sfx": [
+   "whoosh",
+   "engine rev"
+  ],
+  "voice": null
+ },
+ {
+  "id": 8,
+  "shot": "POV_WIDE",
+  "start": 11.4,
+  "dur": 2.0,
+  "action": "SUV cuts in close, tail bars bloom red",
+  "mood": "worried",
+  "sfx": [
+   "tire squeal"
+  ],
+  "voice": null
+ },
+ {
+  "id": 9,
+  "shot": "INSERT_PEDAL",
+  "start": 13.4,
+  "dur": 1.2,
+  "action": "foot lifts off accelerator",
+  "mood": "worried",
+  "sfx": [
+   "thud"
+  ],
+  "voice": null
+ },
+ {
+  "id": 10,
+  "shot": "EXT_CAR_DETAIL",
+  "start": 14.6,
+  "dur": 1.4,
+  "action": "SUV brake lights slam on, red bloom",
+  "mood": "worried",
+  "sfx": [
+   "brake hit"
+  ],
+  "voice": null
+ },
+ {
+  "id": 11,
+  "shot": "INSERT_PEDAL",
+  "start": 16.0,
+  "dur": 0.8,
+  "action": "foot stomps brake (callback)",
+  "mood": "worried",
+  "sfx": [
+   "tire squeal"
+  ],
+  "voice": null
+ },
+ {
+  "id": 12,
+  "shot": "FACE_CU",
+  "start": 16.8,
+  "dur": 1.8,
+  "action": "jolt, wide eyes, small open mouth",
+  "mood": "shock",
+  "sfx": [
+   "impact thud"
+  ],
+  "voice": {
+   "at": 17.2,
+   "text": "Whoa!"
+  }
+ },
+ {
+  "id": 13,
+  "shot": "POV_WIDE",
+  "start": 18.6,
+  "dur": 2.0,
+  "action": "SUV pulls away, tail bars shrink",
+  "mood": "calm",
+  "sfx": [
+   "engine rev"
+  ],
+  "voice": null
+ },
+ {
+  "id": 14,
+  "shot": "FACE_CU",
+  "start": 20.6,
+  "dur": 1.6,
+  "action": "jaw set, slanted brows",
+  "mood": "angry",
+  "sfx": [
+   "low riser"
+  ],
+  "voice": null
+ },
+ {
+  "id": 15,
+  "shot": "INSERT_SIGNAL",
+  "start": 22.2,
+  "dur": 1.2,
+  "action": "green right arrow blinks",
+  "mood": "calm",
+  "sfx": [
+   "tick-tock"
+  ],
+  "voice": null
+ },
+ {
+  "id": 16,
+  "shot": "ROAD_EMPTY",
+  "start": 23.4,
+  "dur": 2.0,
+  "action": "dark road, glowing sign gantry far ahead",
+  "mood": "calm",
+  "sfx": [
+   "road"
+  ],
+  "voice": null
+ },
+ {
+  "id": 17,
+  "shot": "POV_WIDE",
+  "start": 25.4,
+  "dur": 2.2,
+  "action": "SUV accelerates away, lamp rhythm",
+  "mood": "calm",
+  "sfx": [
+   "engine rev"
+  ],
+  "voice": null
+ },
+ {
+  "id": 18,
+  "shot": "INSERT_EXHAUST",
+  "start": 27.6,
+  "dur": 1.2,
+  "action": "SUV exhaust flame pop",
+  "mood": "calm",
+  "sfx": [
+   "pop"
+  ],
+  "voice": null
+ },
+ {
+  "id": 19,
+  "shot": "INSERT_SPEEDO",
+  "start": 28.8,
+  "dur": 1.2,
+  "action": "needle steady on the limit",
+  "mood": "calm",
+  "sfx": [
+   "engine"
+  ],
+  "voice": null
+ },
+ {
+  "id": 20,
+  "shot": "FACE_CU",
+  "start": 30.0,
+  "dur": 1.6,
+  "action": "smug, relaxed brows",
+  "mood": "smug",
+  "sfx": [
+   "riser"
+  ],
+  "voice": null
+ },
+ {
+  "id": 21,
+  "shot": "INSERT_EXHAUST",
+  "start": 31.6,
+  "dur": 1.4,
+  "action": "double flame pop as SUV floors it (callback)",
+  "mood": "calm",
+  "sfx": [
+   "pop pop"
+  ],
+  "voice": null
+ },
+ {
+  "id": 22,
+  "shot": "ROAD_EMPTY",
+  "start": 33.0,
+  "dur": 1.6,
+  "action": "gantry sensor glows closer",
+  "mood": "calm",
+  "sfx": [
+   "hum"
+  ],
+  "voice": null
+ },
+ {
+  "id": 23,
+  "shot": "POV_WIDE",
+  "start": 34.6,
+  "dur": 1.4,
+  "action": "SUV streaks under gantry",
+  "mood": "calm",
+  "sfx": [
+   "whoosh"
+  ],
+  "voice": null
+ },
+ {
+  "id": 24,
+  "shot": "EXT_CAR_DETAIL",
+  "start": 36.0,
+  "dur": 0.8,
+  "action": "camera FLASH whiteout #1",
+  "mood": "calm",
+  "sfx": [
+   "flash zap"
+  ],
+  "voice": null
+ },
+ {
+  "id": 25,
+  "shot": "EXT_CAR_DETAIL",
+  "start": 36.8,
+  "dur": 0.8,
+  "action": "FLASH #2 (callback)",
+  "mood": "calm",
+  "sfx": [
+   "flash zap"
+  ],
+  "voice": null
+ },
+ {
+  "id": 26,
+  "shot": "FACE_CU",
+  "start": 37.6,
+  "dur": 1.8,
+  "action": "smirk widens into open mouth",
+  "mood": "shock",
+  "sfx": [
+   "stinger"
+  ],
+  "voice": {
+   "at": 38.0,
+   "text": "Whoa!"
+  }
+ },
+ {
+  "id": 27,
+  "shot": "POV_WIDE",
+  "start": 39.4,
+  "dur": 2.0,
+  "action": "SUV brakes, amber hazards blink",
+  "mood": "calm",
+  "sfx": [
+   "tire squeal"
+  ],
+  "voice": null
+ },
+ {
+  "id": 28,
+  "shot": "INSERT_SPEEDO",
+  "start": 41.4,
+  "dur": 1.4,
+  "action": "our needle still steady, hazards glow in glass (callback)",
+  "mood": "calm",
+  "sfx": [
+   "tick"
+  ],
+  "voice": null
+ },
+ {
+  "id": 29,
+  "shot": "INSERT_SIGNAL",
+  "start": 42.8,
+  "dur": 1.0,
+  "action": "green arrow blinks, move to pass (callback)",
+  "mood": "calm",
+  "sfx": [
+   "tick-tock"
+  ],
+  "voice": null
+ },
+ {
+  "id": 30,
+  "shot": "POV_WIDE",
+  "start": 43.8,
+  "dur": 2.0,
+  "action": "red-blue flashers bloom ahead, SUV on shoulder",
+  "mood": "calm",
+  "sfx": [
+   "siren swell"
+  ],
+  "voice": null
+ },
+ {
+  "id": 31,
+  "shot": "EXT_CAR_PASS",
+  "start": 45.8,
+  "dur": 1.8,
+  "action": "our hatchback slides past the stopped SUV",
+  "mood": "calm",
+  "sfx": [
+   "whoosh"
+  ],
+  "voice": null
+ },
+ {
+  "id": 32,
+  "shot": "INSERT_STALK",
+  "start": 47.6,
+  "dur": 1.4,
+  "action": "thumb relaxes, AUTO glows (callback)",
+  "mood": "smug",
+  "sfx": [
+   "click"
+  ],
+  "voice": null
+ },
+ {
+  "id": 33,
+  "shot": "FACE_WIDE",
+  "start": 49.0,
+  "dur": 1.6,
+  "action": "smug sigh, eyes half closed",
+  "mood": "smug",
+  "sfx": [
+   "exhale"
+  ],
+  "voice": null
+ },
+ {
+  "id": 34,
+  "shot": "MIRROR_REAR",
+  "start": 50.6,
+  "dur": 1.6,
+  "action": "giant truck high beams swell in mirror (callback)",
+  "mood": "worried",
+  "sfx": [
+   "horn blast"
+  ],
+  "voice": null
+ },
+ {
+  "id": 35,
+  "shot": "MIRROR_SIDE",
+  "start": 52.2,
+  "dur": 1.4,
+  "action": "glare floods side mirror, reflector stick lit (callback)",
+  "mood": "worried",
+  "sfx": [
+   "rumble",
+   "horn"
+  ],
+  "voice": null
+ },
+ {
+  "id": 36,
+  "shot": "POV_WIDE",
+  "start": 53.6,
+  "dur": 1.6,
+  "action": "white light washes the windshield",
+  "mood": "worried",
+  "sfx": [
+   "air horn"
+  ],
+  "voice": null
+ },
+ {
+  "id": 37,
+  "shot": "FACE_CU",
+  "start": 55.2,
+  "dur": 4.8,
+  "action": "frozen shock, wide eyes, big open mouth, held to end",
+  "mood": "shock",
+  "sfx": [
+   "hit",
+   "fade engine"
+  ],
+  "voice": {
+   "at": 55.8,
+   "text": "Whoa!"
+  }
+ }
+]

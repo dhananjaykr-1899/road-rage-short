@@ -1,0 +1,1 @@
+Put the locked Flow style sheet here: protagonist (calm/worried/angry/smug/shock/open-mouth), dash+cockpit, SUV, hatchback, truck, night road plate. Reuse the same style prompt/reference image for every asset.

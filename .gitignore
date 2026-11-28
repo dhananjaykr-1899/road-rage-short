@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# outputs and runtime data (regenerated, large)
+renders/
+requests/
+*.mp4
+*.part.mp4
+
+# third-party licensed music (keep locally; see assets/sfx/bg_music/MUSIC_NOTES.md)
+assets/sfx/bg_music/*.mp3
+
+# secrets / local env
+.env
+.env.*
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.tmp

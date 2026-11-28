@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Scene UI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#main{display:grid;grid-template-columns:1fr 380px;min-height:0;flex:1}
+#views{display:flex;flex-direction:column;gap:8px;padding:10px;min-width:0;overflow:auto;background:#101114}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.view{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;border:1px solid #2c2e37}
+.view .lbl{position:absolute;left:6px;top:6px;z-index:3;font-size:11px;background:#000b;padding:2px 6px;border-radius:4px}
+#frameWrap iframe{position:absolute;left:0;top:0;width:960px;height:540px;border:0;transform-origin:0 0}
+#refOnion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:2}
+#refImg{width:100%;height:100%;object-fit:cover}
+#scriptPane{position:absolute;inset:0;padding:34px 16px 12px;overflow:auto;font-size:15px;line-height:1.45;color:#dfe6f2;background:#14161c}
+#scriptPane .sp-cam{font:bold 13px monospace;color:#ffcf4a;margin-bottom:6px}#scriptPane .sp-next{margin-top:14px;font-size:12px;color:#8a93a3}
+#side{border-left:1px solid #2c2e37;overflow:auto;padding:10px 12px}
+#side h4:first-child{margin-top:0}
+table.kt{border-collapse:collapse;width:100%;font-size:12px}table.kt td{padding:1px 2px}table.kt input,table.kt select{width:100%;padding:2px 4px}
+table.kt button{padding:1px 6px}table.kt select{min-width:68px}
+.adj{display:grid;grid-template-columns:52px 1fr 46px;gap:4px 6px;align-items:center;font-size:12px}.adj input[type=range]{width:100%}
+#tl{height:auto;overflow-x:auto}
+#ruler{height:20px}#track{height:64px}.blk{height:52px;top:5px;background-size:cover;background-position:center}
+.blk span{font-size:11px}.blk.sel{border-color:#ffcf4a}
+#strip{position:relative;height:58px;border-top:1px solid #2c2e37}
+#strip img{position:absolute;top:3px;height:50px;width:auto;opacity:.95;cursor:pointer;border-right:1px solid #000}
+#strip .todo{position:absolute;left:8px;top:18px;color:#778;font-size:12px}
+#marks{position:relative;height:14px}
+#marks i{position:absolute;top:2px;width:2px;height:10px;border-radius:1px}
+.tick{position:absolute;bottom:0;border-left:1px solid #3a3d48;height:5px}
+#frameInfo{font:12px monospace;color:#cfe0ff;white-space:nowrap}
+#top{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}#top button{white-space:nowrap}#status{min-width:90px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+#soundBox{grid-column:1/-1}#marks i.s{background:#4ade80;top:0;height:6px;width:3px}
+#lower{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;gap:16px;align-items:start}#lower h4{margin-top:4px}
+#tlbar{display:flex;gap:6px;align-items:center;padding:4px 10px;background:#1d1f25;border-top:1px solid #2c2e37}
+.note{background:#1d1f25;border:1px solid #2c2e37;border-radius:6px;padding:6px;font-size:12px;margin:4px 0;display:flex;gap:6px}
+.note img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:3px;cursor:pointer}
+.note .st{color:#9fe6a6}
+#renderLog{max-height:120px;overflow:auto;white-space:pre-wrap;margin:4px 0}
+kbd{background:#262830;border:1px solid #3a3d48;border-radius:3px;padding:0 4px;font-size:11px}
+</style></head><body>
+<div id="top">
+  <b>Scene UI</b><select id="scenePick" title="scene (one per video)"></select>
+  <button id="bPrevS" title="previous shot (Shift+←)">⏮</button><button id="bPrev" title="previous frame (←)">◀</button>
+  <button id="play">▶ Play</button>
+  <button id="bNext" title="next frame (→)">▶</button><button id="bNextS" title="next shot (Shift+→)">⏭</button>
+  <span id="frameInfo">loading…</span>
+  <label class="hint" title="play sound with the picture"><input type="checkbox" id="snd" checked> sound</label><input type="range" id="vol" min="0" max="1.5" step=".05" value="1" style="width:60px" title="preview volume">
+  <label class="hint">reference over scene <input type="range" id="onion" min="0" max="1" step=".05" value="0" style="width:90px"></label>
+  <span class="sp"></span><span id="status"></span>
+  <button id="bStrip" title="capture a thumbnail of every frame">Build frame strip</button>
+  <button id="bReset">Reset to defaults</button>
+  <button id="bRender">Render MP4…</button>
+</div>
+<div id="main">
+  <div id="views">
+    <div class="pair">
+      <div class="view" id="frameWrap"><span class="lbl">Scene</span><iframe id="sf"></iframe><img id="refOnion"></div>
+      <div class="view"><span class="lbl" id="refLbl">Reference</span><img id="refImg"><div id="scriptPane" style="display:none"></div></div>
+    </div>
+    <div class="hint"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> shot · <kbd>Home</kbd>/<kbd>End</kbd> · click the timeline or the frame strip to jump · drag a shot's right edge to change its length. Changes save automatically to <code class="jsonName">road-rage-short\scene\&lt;scene&gt;.json</code>.</div>
+    <div id="lower">
+    <div><h4>Face moods <span class="hint">(blend between keys)</span></h4>
+    <table class="kt" id="faceT"></table><div class="row"><button id="faceAdd">+ key at playhead</button></div>
+
+    </div><div><h4>Light / visibility cues</h4>
+    <table class="kt" id="cueT"></table><div class="row"><button id="cueAdd">+ cue at playhead</button></div>
+
+    </div><div><h4>Car tracks <select id="carSel"></select></h4>
+    <div class="hint">dz = metres from our car (+ behind, − ahead), lane x: −1.8 left, +1.8 right, 5 = shoulder</div>
+    <table class="kt" id="trkT"></table><div class="row"><button id="trkAdd">+ key at playhead</button></div>
+
+    </div>
+      <div id="soundBox"><h4>Sound cues <span class="hint">(t = where the sound's hit lands · gain dB · dur = length for loops/synths · period = tick spacing for indicator_tick · ▶ listens around the cue)</span></h4>
+        <div class="row">master <input type="number" id="sMaster" step="1" style="width:70px"> dB <span class="hint">· files: road-rage-short\assets\sfx (names from sfx_map.json) · synths: stalk_click, grunt_hmm, groan, engine_rpm, engine_rev, boom, boom_big, riser, exhaust_pop, gear_clunk, hb_flash, wind_hiss · voice/&lt;file&gt; = assets\voice · render loudness −12 LUFS</span></div>
+        <table class="kt" id="sndT"></table><div class="row"><button id="sndAdd">+ sound at playhead</button></div></div>
+    </div>
+  </div>
+  <div id="side">
+    <h4>Shot <span id="sIdx"></span></h4>
+    <div class="row">camera <select id="sCam"></select> length <input type="number" id="sDur" step="0.0333" min="0.0333"> s</div>
+    <div class="row">reference <input type="number" id="sRef0" step="0.1" style="width:64px"> → <input type="number" id="sRef1" step="0.1" style="width:64px"> s <label><input type="checkbox" id="sTwist"> stalk twist</label></div>
+    <div class="row"><input id="sNote" placeholder="what happens in this shot" style="flex:1"></div>
+    <div class="row"><button id="sAdd">+ shot after</button><button id="sDup">duplicate</button><button id="sDel">delete</button><button id="sUp">◀ move</button><button id="sDown">move ▶</button></div>
+    <div id="adjBox"><h4>Camera tweak (3D shots)</h4><div class="adj" id="adj"></div><div class="row"><button id="adjReset">reset tweak</button></div></div>
+
+    <h4>Note for Claude about this frame</h4>
+    <textarea id="nText" style="width:100%;height:64px" placeholder="e.g. truck too close here, hands should be at 10 and 2, face too small"></textarea>
+    <div class="row"><button id="nSend" class="pri">Save note + frame</button><span class="hint">saved to requests\</span></div>
+    <div class="row"><button id="fixBtn" class="pri">Fix pending notes with Claude</button><button id="fixStop" hidden>Stop</button><button id="fixReload" hidden>Reload scene</button></div>
+    <div class="hint">Runs the Claude Code CLI (<code>claude -p</code>) on this PC: it compares each noted frame with the reference (or the shot's script line), edits the scene html / json, and marks the note done.</div>
+    <pre id="fixLog" class="hint" style="max-height:160px;overflow:auto;white-space:pre-wrap;margin:4px 0"></pre>
+    <div id="notes"></div>
+
+    <h4>Render (your PC)</h4>
+    <div class="hint">Renders &lt;scene&gt;_&lt;date&gt;.mp4 from the saved data into the video's renders folder (or road-rage-short\renders). Nothing renders unless you click.</div>
+    <div class="row"><button id="bStop" hidden>Stop render</button></div>
+    <pre id="renderLog" class="hint"></pre>
+  </div>
+</div>
+<div id="tlbar"><span class="hint">Timeline</span><button id="zIn">zoom +</button><button id="zOut">zoom −</button><button id="zFit">fit</button><span class="hint">Ctrl+wheel zooms · zoom in after building the strip to see each frame</span></div>
+<div id="tl"><div id="ruler"></div><div id="marks"></div><div id="track"></div><div id="strip"><span class="todo">Frame strip: click "Build frame strip" to see every frame</span></div><div id="ph"></div></div>
+<script src="scene.js"></script></body></html>

@@ -1,0 +1,125 @@
+{
+ "style": "Flat 2D cartoon illustration in a simple western-animation style: thick clean black outlines on characters and props, flat colors, soft hazy gradient shading on backgrounds, night-time highway mood with warm sodium lamps and bloom. No text, no logos, no watermark, 16:9.",
+ "assets": [
+  {
+   "name": "char_calm",
+   "pauseAfter": true,
+   "prompt": "Front-facing head-and-shoulders portrait of a young man driver, round glasses, dark side-parted hair, orange hoodie, calm half-lidded relaxed expression, gentle smile, head fills most of the frame, seated in a car with dark grey headrests and seat pillars behind him, blurred night road in the windows."
+  },
+  {
+   "name": "char_worried",
+   "prompt": "Same character as the attached reference (same face, glasses, hair, orange hoodie, same framing). Worried expression: wide eyes looking sideways, small open mouth, raised brows."
+  },
+  {
+   "name": "char_angry",
+   "prompt": "Same character as the attached reference. Angry expression: furrowed brows low in the middle, glaring eyes, frown, tense jaw."
+  },
+  {
+   "name": "char_smug",
+   "prompt": "Same character as the attached reference. Smug expression: half-closed eyes, one-sided smirk, raised chin."
+  },
+  {
+   "name": "char_shock",
+   "prompt": "Same character as the attached reference. Shocked expression: huge round eyes with tiny pupils, brows high, mouth closed in a tight line, frozen."
+  },
+  {
+   "name": "char_open_mouth",
+   "prompt": "Same character as the attached reference. Shouting 'Whoa!' expression: huge round eyes, brows high, mouth wide open in a big oval, head slightly pushed back."
+  },
+  {
+   "name": "dash_cockpit",
+   "prompt": "Driver point of view inside a small hatchback at night: both hands on the steering wheel, dashboard, A-pillars, blue-tinted left side mirror, empty multi-lane highway ahead through the windshield, guardrails and street lamps, distant hills under a starry sky."
+  },
+  {
+   "name": "mirror_rear",
+   "prompt": "Interior rear-view mirror close-up at night showing a red SUV right behind with bright blooming high beams filling the mirror, highway lamps and guardrail visible."
+  },
+  {
+   "name": "mirror_side",
+   "prompt": "Side mirror close-up at night, oval mirror with a yellow reflector stick on the door edge, a large SUV swinging into the lane beside with glowing headlights."
+  },
+  {
+   "name": "car_suv_rear",
+   "prompt": "Rear view of a chunky red SUV on a night highway, glowing red tail-light bars with bloom, license plate blank, slightly low camera angle."
+  },
+  {
+   "name": "car_suv_front_highbeams",
+   "prompt": "Front view of a red SUV with extremely bright white high beams blooming, seen through a mirror reflection at night."
+  },
+  {
+   "name": "car_hatch_side",
+   "prompt": "Side profile of a small yellow hatchback driving fast at night, motion-blurred road lines, warm lamp glow."
+  },
+  {
+   "name": "car_truck_front",
+   "prompt": "Front view of a giant truck with huge blazing white headlights and a big grille filling the frame at night, seen in a rear-view mirror."
+  },
+  {
+   "name": "car_patrol_rear",
+   "prompt": "Rear view of a police-style patrol car on the highway shoulder with red and blue flashing light bar, blooming glow, generic markings, no text."
+  },
+  {
+   "name": "road_empty_night",
+   "prompt": "Empty multi-lane highway at night, wide perspective, guardrails with reflectors, sodium street lamps, distant hills, starry sky, hazy atmosphere, no vehicles."
+  },
+  {
+   "name": "road_gantry",
+   "prompt": "Highway at night with an overhead speed-camera gantry spanning the lanes ahead, small green signs and a camera box with a white flash, hazy distance, no vehicles."
+  },
+  {
+   "name": "road_shoulder_flashers",
+   "prompt": "Highway at night: a red SUV stopped on the shoulder with amber hazard lights and a patrol car with red and blue flashers behind it, no text."
+  },
+  {
+   "name": "insert_speedo",
+   "prompt": "Close-up of a car speedometer gauge at night: white tick marks, numbers 5 6 7, red zone at the end, white needle near the red zone, dark grey dashboard."
+  },
+  {
+   "name": "insert_stalk",
+   "prompt": "Close-up of a hand holding a car light stalk with a rotating dial marked AUTO and OFF, AUTO glowing green, dark purple-grey interior."
+  },
+  {
+   "name": "insert_pedal",
+   "prompt": "Top-down close-up of a car brake pedal with a white sneaker with orange sole pressing it, dark grey footwell."
+  },
+  {
+   "name": "insert_signal",
+   "prompt": "Close-up of a glowing green turn-signal arrow icon on a dark dashboard, with soft bloom."
+  },
+  {
+   "name": "insert_exhaust",
+   "prompt": "Close-up of two dual exhaust pipes on the rear bumper of a red car at night, with small orange flame pops, shiny chrome tips."
+  },
+  {
+   "name": "insert_start_button",
+   "prompt": "Close-up of a round car START button glowing red on a dark dashboard."
+  }
+ ],
+ "moods": {
+  "calm": "calm half-lidded relaxed expression",
+  "worried": "worried expression, wide eyes looking sideways, small open mouth, raised brows",
+  "angry": "angry expression, furrowed brows, glaring eyes, frown, tense jaw",
+  "smug": "smug expression, half-closed eyes, one-sided smirk, raised chin",
+  "shock": "shocked expression, huge round eyes with tiny pupils, brows high, mouth in a tight line, frozen",
+  "open_mouth": "shouting 'Whoa!' expression, huge round eyes, brows high, mouth wide open in a big oval, head slightly pushed back"
+ },
+ "shot_types": {
+  "FACE_CU": "Front-facing head-and-shoulders portrait of the driver seated in a car at night, head fills most of the frame, {expr}.",
+  "FACE_WIDE": "Front-facing driver seated in a car at night, head and both shoulders with the steering wheel visible, {expr}.",
+  "POV_WIDE": "Driver point of view inside a small hatchback at night: both hands on the steering wheel, dashboard, A-pillars, blue-tinted left side mirror, multi-lane highway ahead through the windshield, guardrails and street lamps, hazy sky.",
+  "MIRROR_REAR": "Interior rear-view mirror close-up at night, highway lamps and guardrail visible in the reflection, bloom on lights.",
+  "MIRROR_SIDE": "Side mirror close-up at night, oval mirror with a yellow reflector stick on the door edge, highway reflected, bloom on lights.",
+  "EXT_CAR_PASS": "Exterior side view of cars on a night highway, motion-blurred road lines, warm lamp glow, bloom on lights, slightly low camera angle.",
+  "EXT_CAR_DETAIL": "Exterior close-up of a car on a night highway, glowing lights with bloom, slightly low camera angle.",
+  "ROAD_EMPTY": "Empty multi-lane highway at night, wide perspective, guardrails with reflectors, sodium street lamps, distant hills, starry sky, hazy atmosphere, no vehicles.",
+  "ROAD_GANTRY": "Highway at night with an overhead speed-camera gantry spanning the lanes, green signs, hazy distance.",
+  "ROAD_SHOULDER": "Highway shoulder at night with a stopped car with amber hazard lights and a patrol car with red and blue flashers, no text.",
+  "INSERT_SPEEDO": "Close-up of a car speedometer gauge at night: white tick marks, numbers, red zone, white needle, dark grey dashboard.",
+  "INSERT_STALK": "Close-up of a hand holding a car light stalk with a rotating dial marked AUTO and OFF, dark purple-grey interior.",
+  "INSERT_PEDAL": "Top-down close-up of a car pedal with a white sneaker with orange sole, dark grey footwell.",
+  "INSERT_SIGNAL": "Close-up of a glowing green turn-signal arrow icon on a dark dashboard, soft bloom.",
+  "INSERT_EXHAUST": "Close-up of dual exhaust pipes on a rear bumper at night, shiny chrome tips.",
+  "INSERT*": "Macro close-up insert shot inside or on a car at night, dark dashboard, soft bloom.",
+  "*": "Cinematic shot on a night highway, hazy atmosphere, warm sodium lamps, bloom."
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "_doc": "Script sound names -> files in this folder. sync = time inside the file that must land on the action (the peak or the first hit). trim = [start,end] to use. loop = repeat with a crossfade. Anything not listed is synthesized by the mixer.",
+ "brake": {
+  "file": "brake.mp3",
+  "sync": 0.99,
+  "trim": [
+   0.0,
+   2.52
+  ],
+  "lufs": -20.2
+ },
+ "tire_squeal_short": {
+  "file": "tire_squeal_short.mp3",
+  "sync": 0.09,
+  "trim": [
+   0.0,
+   2.52
+  ],
+  "lufs": -19.3
+ },
+ "tire_squeal_hard": {
+  "file": "brake.mp3",
+  "sync": 0.99,
+  "trim": [
+   0.0,
+   2.52
+  ],
+  "lufs": -20.2
+ },
+ "horn_short": {
+  "file": "horn_short.mp3",
+  "sync": 0.09,
+  "trim": [
+   0.0,
+   0.47
+  ],
+  "lufs": -12.3
+ },
+ "horn_short_x3": {
+  "file": "horn_short_x3.mp3",
+  "sync": 0.08,
+  "trim": [
+   0.0,
+   0.7
+  ],
+  "lufs": -13.9,
+  "note": "3 beeps at 0.08/0.29/0.54"
+ },
+ "horn_long": {
+  "file": "horn_long.mp3",
+  "sync": 0.06,
+  "trim": [
+   0.0,
+   2.18
+  ],
+  "lufs": -8.3
+ },
+ "horn_long_x3": {
+  "file": "horn_long.mp3",
+  "sync": 0.06,
+  "trim": [
+   0.0,
+   2.18
+  ],
+  "repeat": 3,
+  "gap": 0.35
+ },
+ "whoosh_big": {
+  "file": "whoosh_big.mp3",
+  "sync": 1.07,
+  "trim": [
+   0.15,
+   2.83
+  ],
+  "lufs": -13.0,
+  "note": "fast pass-by, peak = car passes the lens"
+ },
+ "whoosh": {
+  "file": "whoosh_slow.mp3",
+  "sync": 7.03,
+  "trim": [
+   4.0,
+   11.0
+  ],
+  "lufs": -27.5,
+  "note": "slow pass-by; 2 s silent lead, quiet -> raise ~8 dB"
+ },
+ "indicator_tick": {
+  "file": "car_indicator.mp3",
+  "sync": 0.11,
+  "trim": [
+   0.11,
+   9.36
+  ],
+  "loop": true,
+  "tick": 0.32,
+  "lufs": -29.3,
+  "note": "real relay ticks every 0.32 s in the file. The scene does NOT loop it: it cuts the tick (0.535) and tock (0.865) and places them every `period` s (reference 상향등: 0.36 s from 1.68 s, in step with the 0.35 s gauge arrow). Reference tick = thin high click (+11 dB over the road in 4-8 kHz, ~0 in 400-2000 Hz), so high-pass + high shelf.",
+  "grains": [
+   0.535,
+   0.865
+  ],
+  "grain_len": 0.16,
+  "period": 0.36,
+  "hp": 4800,
+  "hshelf": [
+   6000,
+   4
+  ]
+ },
+ "road_bed": {
+  "file": "road_bed.mp3",
+  "trim": [
+   0.0,
+   27.36
+  ],
+  "loop": true,
+  "xfade": 1.5,
+  "lufs": -16.7,
+  "note": "steady cabin rumble, -17..-20 dB per s; low-pass ~800 Hz inside, full for exterior"
+ },
+ "_missing_synthesized": [
+  "engine_rev",
+  "gear_clunk",
+  "stalk_click",
+  "hb_flash",
+  "tire_squeal_long",
+  "impact",
+  "exhaust_pop",
+  "boom",
+  "boom_big",
+  "riser"
+ ],
+ "_download_hints": {
+  "engine_rev": "Pixabay: 'car engine rev' or 'sports car revving' (2-4 s, single rev up)",
+  "gear_clunk": "Pixabay: 'gear shift' or 'car gear stick' (short mechanical clunk)",
+  "tire_squeal_long": "Pixabay: 'tire screech long' or 'car drift' (2-4 s continuous screech)",
+  "stalk_click": "Pixabay: 'car turn signal lever click' or 'switch click' (single click)",
+  "impact": "Pixabay: 'car crash' / 'metal impact' (cartoon level, no gore)",
+  "boom": "Pixabay: 'cinematic boom' or 'bass drop hit' (1-2 s low hit)",
+  "riser": "Pixabay: 'riser' or 'whoosh riser' (1-2 s)",
+  "hb_flash": "Pixabay: 'light switch click' + 'electric hum' (or keep synthesized)",
+  "exhaust_pop": "Pixabay: 'exhaust pop' or 'backfire'"
+ }
+}

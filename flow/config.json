@@ -1,0 +1,14 @@
+{
+  "cdpUrl": "http://127.0.0.1:9222",
+  "outDir": "../assets/images",
+  "timeoutSec": 240,
+  "retries": 1,
+  "settleSec": 3,
+  "settleMaxSec": 12,
+  "bringToFront": "auto",
+  "selectors": {
+    "promptInput": ".ProseMirror[contenteditable='true']",
+    "submitButton": "button.generate-icon-button",
+    "resultImage": "img"
+  }
+}
