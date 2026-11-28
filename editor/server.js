@@ -19,20 +19,20 @@ function scenes() { let fl = []; try { fl = fs.readdirSync(SCENE_DIR).filter(f =
   return fl.map(f => f.slice(0, -5)).filter(n => exists(path.join(KITS, '_scenes', n + '.html'))).map(n => ({ name: n, mtime: fs.statSync(sjson(n)).mtimeMs })).sort((a, b) => b.mtime - a.mtime); }
 let srender = null, sfix = null;
 // "Fix with Claude": runs the Claude Code CLI headless over the pending scene notes (cwd = D:\youtube_shorts)
-const YT = path.resolve(ROOT, '..');
+const YT = (() => { try { const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'config.json'), 'utf8')).videosDir; if (v) return path.resolve(v, '..'); } catch { } return path.resolve(ROOT, '..'); })(); // D:\\youtube_shorts: parent of road-rage-video, cwd for the Claude fix run
 function fixPrompt(notes) {
   const rel = f => path.relative(YT, f).split(path.sep).join('/');
   const names = [...new Set(notes.map(n => String(n.scene || 'highway_gleam.html').replace(/\.html$/, '')))];
   const scripts = [...new Set(notes.map(n => n.script).filter(Boolean))];
   const list = notes.map(n => `- ${n.id}: frame ${n.frame} (t=${(+n.t).toFixed(3)} s), shot ${n.shot && n.shot.index} camera "${n.shot && n.shot.cam}"
   note: ${JSON.stringify(n.text)}
-  scene: _kits/_scenes/${n.scene || 'highway_gleam.html'}
+  scene: ${rel(path.join(KITS, '_scenes', n.scene || 'highway_gleam.html'))}
   our frame: ${rel(path.join(ROOT, 'requests', n.id + '.jpg'))}${n.ref_image ? `\n  reference frame (what it must look like): ${n.ref_image}` : `\n  no reference video: the shot must match its script line (shot note in the json${n.script ? ', and ' + n.script : ''})`}
   note file: ${rel(path.join(ROOT, 'requests', n.id + '.json'))}`).join('\n');
   return `You fix a wordless animated road-rage short built as one deterministic three.js page. The user reviewed it frame by frame in the Scene UI and left notes.
 
 Files you may edit (nothing else; no new files, no .bak copies, never render a video):
-${names.map(n => `- _kits/_scenes/${n}.html and road-rage-short/scene/${n}.json`).join('\n')}${scripts.length ? '\nScript (read only): ' + scripts.join(', ') : ''}
+${names.map(n => `- ${rel(path.join(KITS, '_scenes', n + '.html'))} and ${rel(sjson(n))}`).join('\n')}${scripts.length ? '\nScript (read only): ' + scripts.join(', ') : ''}
 - The scene html: 3D road/cars + a 2D canvas overlay drawn in 1920x1080 frame coordinates (povOv, faceBG/drawFace/faceWheel/faceShot, stalkTop, stalkSide, gaugeOv, drawVeil). Cameras in camShot (car-local metres, +x = driver/left side, +z = forward). Keep window.setTime, window.__scene (defaults/get/apply/snap) and determinism (everything a pure function of t).
 - The scene json: the timeline data the UI edits (shots [{dur, cam, ref?:[a,b], note, subj?, rig?:{p,look,push,fov}, adj?:{fov,x,y,z,yaw,pitch,roll}}], speed [[t,m/s]], tracks {car:[[t,dz,laneX]]}, faces [[t,mood]], cues [{car,type,from,to}], sound {master,cues}). Fix timing/position/camera problems here; fix drawing problems in the HTML (and in its DEFAULT_DATA only if the json lacks the field). Keep the JSON valid.
 
